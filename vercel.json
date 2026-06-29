@@ -3,7 +3,7 @@
   "framework": "angular",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/finca-es-castell/browser",
+  "outputDirectory": "dist/beeches-farmhouse/browser",
   "rewrites": [
     {
       "source": "/(.*)",
