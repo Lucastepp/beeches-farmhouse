@@ -16,23 +16,22 @@
 }
 
 .brand {
-  width: 226px;
-  min-height: 76px;
-  padding: 8px 10px;
+  width: 214px;
+  min-height: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(247, 241, 231, 0.14);
-  border-radius: 6px;
-  background: rgba(247, 241, 231, 0.08);
-  box-shadow: 0 18px 60px rgba(16, 17, 13, 0.14);
-  backdrop-filter: blur(10px) saturate(1.05);
-  transition: background 180ms ease, border-color 180ms ease;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: opacity 180ms ease;
 }
 
 .brand:hover,
 .brand:focus-visible {
-  border-color: rgba(247, 241, 231, 0.26);
-  background: rgba(247, 241, 231, 0.16);
+  opacity: 0.88;
 }
 
 .brand img,
@@ -43,8 +42,9 @@
 }
 
 .brand img {
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.34));
-  mix-blend-mode: normal;
+  filter:
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 18px rgba(247, 241, 231, 0.24));
 }
 
 .site-nav {
@@ -589,33 +589,12 @@
 }
 
 .site-footer section img {
-  width: 230px;
+  width: 226px;
   padding: 0;
   background: transparent;
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.42));
-}
-
-.site-footer section:first-child {
-  position: relative;
-}
-
-.site-footer section:first-child::before {
-  position: absolute;
-  top: -16px;
-  left: -18px;
-  z-index: 0;
-  width: 272px;
-  height: 108px;
-  border: 1px solid rgba(247, 241, 231, 0.08);
-  background: rgba(247, 241, 231, 0.04);
-  backdrop-filter: blur(10px);
-  content: '';
-}
-
-.site-footer section:first-child img,
-.site-footer section:first-child p {
-  position: relative;
-  z-index: 1;
+  filter:
+    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 16px rgba(247, 241, 231, 0.18));
 }
 
 .site-footer p {
@@ -673,9 +652,7 @@
   }
 
   .brand {
-    width: 178px;
-    min-height: 64px;
-    padding: 6px 8px;
+    width: 170px;
   }
 
   .menu-toggle {
@@ -918,11 +895,6 @@
 
   .site-footer {
     padding: 52px 16px 28px;
-  }
-
-  .site-footer section:first-child::before {
-    left: -10px;
-    width: min(280px, calc(100vw - 32px));
   }
 }
 
