@@ -1,0 +1,196 @@
+<header class="site-header" [class.menu-is-open]="menuOpen()">
+  <a class="brand" href="#top" aria-label="Beeches Farmhouse home" (click)="closeMenu()">
+    <img src="/media/beeches-logo-transparent.png" alt="The Beeches Farmhouse" />
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Toggle navigation"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="site-navigation"
+    (click)="toggleMenu()"
+  >
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="site-navigation" class="site-nav" [class.is-open]="menuOpen()" aria-label="Primary navigation">
+    <a href="#stays" (click)="closeMenu()">Stays</a>
+    <a href="#direct" (click)="closeMenu()">Direct benefits</a>
+    <a href="#location" (click)="closeMenu()">Explore</a>
+    <a href="#contact" (click)="closeMenu()">Contact</a>
+    <a class="nav-cta" [href]="bookingUrl" target="_blank" rel="noopener">Book online</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src="/media/hero-cottage-clean.jpg" alt="Beeches Farmhouse country cottage in Bradford on Avon" />
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow light">Bradford on Avon, near Bath</p>
+      <h1 id="hero-title">Country stays with room for slow mornings, families and dogs.</h1>
+      <p class="hero-intro">
+        Self-catering cottages and self-contained ensuite rooms in converted farm buildings, close to Bath, Longleat
+        and the Wiltshire places guests come here to explore.
+      </p>
+      <div class="hero-actions" aria-label="Primary actions">
+        <a class="button light-button" [href]="bookingUrl" target="_blank" rel="noopener">Book direct</a>
+        <a class="button ghost-button" [href]="phoneHref">Call {{ phone }}</a>
+      </div>
+    </div>
+
+    <div class="hero-gallery" aria-label="Beeches Farmhouse stay preview">
+      <figure>
+        <img src="/media/potato-bedroom.jpg" alt="Double bedroom at Beeches Farmhouse" />
+        <figcaption>Ensuite rooms</figcaption>
+      </figure>
+      <figure>
+        <img src="/media/cottage-lounge-clean.jpg" alt="Country cottage lounge at Beeches Farmhouse" />
+        <figcaption>Cottage lounges</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="quick-facts" aria-label="Beeches Farmhouse quick facts">
+    @for (fact of facts; track fact.label) {
+      <article>
+        <strong>{{ fact.value }}</strong>
+        <span>{{ fact.label }}</span>
+      </article>
+    }
+  </section>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <p class="eyebrow">Welcome to Beeches Farmhouse</p>
+      <h2 id="intro-title">A rural stay with useful details already thought through.</h2>
+      <p>
+        The current site describes Beeches Farmhouse as warm, cosy and full of country charm, with owners on hand at
+        the farmhouse to help guests make the most of the area. This redesign keeps those practical details visible and
+        gives the place a calmer, more premium first impression.
+      </p>
+    </div>
+    <figure class="portrait-card">
+      <img src="/media/farmhouse-portrait.jpg" alt="Beeches Farmhouse country building portrait" loading="lazy" />
+      <figcaption>Converted farm buildings, countryside setting, close to Bradford on Avon.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stays" id="stays" aria-labelledby="stays-title">
+    <div class="section-heading">
+      <p class="eyebrow">Accommodation</p>
+      <h2 id="stays-title">Choose the stay that fits the trip.</h2>
+      <p>
+        Cottages for longer country breaks, self-contained rooms for flexible visits and a combined option for special
+        celebrations or group travel.
+      </p>
+    </div>
+
+    <div class="stay-grid">
+      @for (item of accommodation; track item.title) {
+        <article class="stay-card">
+          <img [src]="item.image" [alt]="item.alt" loading="lazy" />
+          <div>
+            <span aria-hidden="true">0{{ $index + 1 }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+            <a [href]="item.href" target="_blank" rel="noopener">{{ item.cta }}</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="direct" id="direct" aria-labelledby="direct-title">
+    <div>
+      <p class="eyebrow light">Book direct</p>
+      <h2 id="direct-title">Make the direct booking offer easy to understand.</h2>
+    </div>
+    <div class="discounts">
+      <article>
+        <h3>Ensuite rooms</h3>
+        <p>Extra 5% discount for a mid-week 3 night stay and extra 10% discount for a mid-week 4 night stay.</p>
+      </article>
+      <article>
+        <h3>Cottages and lodge</h3>
+        <p>20% discount for 7+ night stays and 30% discount for 28+ night stays.</p>
+      </article>
+      <article>
+        <h3>Monday to Friday cottage stays</h3>
+        <p>20% discount for Monday afternoon to Friday morning cottage stays using one bedroom for one or two persons.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="experience" aria-labelledby="experience-title">
+    <div class="experience-panel">
+      <p class="eyebrow">Comfort and charm</p>
+      <h2 id="experience-title">Farmhouse style, practical privacy and room to breathe.</h2>
+      <p>
+        The cottages and rooms are described as relaxed, home-from-home accommodation in serene countryside colours.
+        Guests can walk into Bradford on Avon by day, travel further for culture and adventure, then return to a quieter
+        country setting at night.
+      </p>
+      <ul>
+        <li>Most cottages and rooms are dog-friendly.</li>
+        <li>Grassy fields sit behind the accommodation for pets to run and play.</li>
+        <li>A games field and games room help with younger family members.</li>
+        <li>Patios and picnic tables sit around the self-contained farmyard rooms.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="location" id="location" aria-labelledby="location-title">
+    <div class="section-heading">
+      <p class="eyebrow">Near Bath and West Wiltshire</p>
+      <h2 id="location-title">A base for the places guests already want to visit.</h2>
+      <p>
+        The existing site highlights Beeches Farmhouse as a useful base for Bath, Longleat, Stonehenge, Lacock, Castle
+        Combe and Chalfield Manor.
+      </p>
+    </div>
+
+    <div class="place-list">
+      @for (place of places; track place.name) {
+        <article>
+          <h3>{{ place.name }}</h3>
+          <p>{{ place.note }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="final-cta" aria-labelledby="final-title">
+    <div>
+      <p class="eyebrow light">Ready to stay?</p>
+      <h2 id="final-title">Check availability or talk through the right setup.</h2>
+    </div>
+    <div class="final-actions">
+      <a class="button light-button" [href]="bookingUrl" target="_blank" rel="noopener">Book online</a>
+      <a class="button ghost-button" [href]="emailHref">Email Beeches Farmhouse</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <section>
+    <img src="/media/beeches-logo-transparent.png" alt="The Beeches Farmhouse" />
+    <p>Self-catering holiday cottages and ensuite hotel-style rooms near Bath Spa and Longleat.</p>
+  </section>
+
+  <address>
+    <strong>Beeches Farmhouse</strong>
+    <span>The Beeches, Holt Road, Bradford on Avon, BA15 1TS</span>
+    <a [href]="phoneHref">{{ phone }}</a>
+    <a [href]="emailHref">{{ email }}</a>
+  </address>
+
+  <div class="footer-links">
+    <a [href]="bookingUrl" target="_blank" rel="noopener">Availability and booking</a>
+    <a href="https://www.beeches-farmhouse.co.uk/" target="_blank" rel="noopener">Current website</a>
+    <small>Concept build. Confirm production form handling, imagery rights and final booking links before launch.</small>
+  </div>
+</footer>
