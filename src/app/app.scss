@@ -232,6 +232,7 @@
   align-self: end;
   display: grid;
   gap: 16px;
+  transform: translateY(-88px);
 }
 
 .hero-gallery figure {
@@ -845,6 +846,7 @@
   .hero-gallery {
     grid-template-columns: repeat(2, 1fr);
     width: min(100%, 620px);
+    transform: translateY(-36px);
   }
 
   .quick-facts {
