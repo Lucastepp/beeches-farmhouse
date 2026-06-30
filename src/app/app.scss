@@ -118,8 +118,8 @@
 
 .hero {
   position: relative;
-  min-height: calc(100svh - 34px);
-  padding: 112px max(24px, calc((100vw - 1320px) / 2)) 54px;
+  min-height: calc(100svh + 38px);
+  padding: 112px max(24px, calc((100vw - 1320px) / 2)) 92px;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.36fr);
   align-items: center;
@@ -277,7 +277,7 @@
 
 .quick-facts {
   width: min(1080px, calc(100vw - 40px));
-  margin: 22px auto 0;
+  margin: -58px auto 0;
   position: relative;
   z-index: 5;
   display: grid;
@@ -838,6 +838,7 @@
 
   .hero {
     grid-template-columns: 1fr;
+    min-height: calc(100svh + 24px);
     padding-top: 112px;
   }
 
@@ -847,7 +848,7 @@
   }
 
   .quick-facts {
-    margin-top: 24px;
+    margin-top: -42px;
     border-radius: 16px;
   }
 
